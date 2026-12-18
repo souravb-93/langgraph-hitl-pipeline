@@ -1,0 +1,38 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "langgraph-hitl-pipeline"
+version = "0.1.0"
+description = "A LangGraph pipeline that turns user stories into reviewed test cases: generate, evaluate, fill gaps, human approval, publish. Resumable from checkpoints, runs on Amazon Bedrock."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+dependencies = [
+  "langgraph>=1.0",
+  "langgraph-checkpoint-sqlite>=3",
+  "pydantic>=2.6",
+]
+
+[project.optional-dependencies]
+bedrock = ["boto3>=1.35"]
+postgres = ["langgraph-checkpoint-postgres>=3", "psycopg[binary]>=3.1"]
+dev = ["pytest", "ruff", "boto3>=1.35"]
+
+[project.scripts]
+hitl = "hitl_pipeline.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/hitl_pipeline"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
