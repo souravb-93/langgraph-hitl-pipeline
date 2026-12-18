@@ -59,9 +59,11 @@ example Claude to write, Amazon Nova to judge); the graph refuses to build other
 - **Not verified:** nothing here has been run against **Amazon Bedrock**. `BedrockChat` follows the
   Converse API shape and is tested against a stub boto3 client that checks the request it builds,
   not against AWS. Model ids in the CLI default are examples; check what your account has enabled.
-  The Postgres checkpoint test is written and runs in CI only (`tests/test_postgres_checkpoints.py`);
-  see the Actions tab for whether it passed. The demo provider is a scripted stand-in, so the
-  quality of real generated test cases is **not measured** here.
+  The demo provider is a scripted stand-in, so the quality of real generated test cases is
+  **not measured** here.
+- Verified on GitHub Actions: the suite passes on Python 3.11, 3.12 and 3.13, and a separate job
+  **resumes a run from a PostgreSQL checkpoint store** (a real Postgres 16 service, a new
+  connection and a new graph object, `tests/test_postgres_checkpoints.py`).
 - Not built: a real tracker publisher (the `FilePublisher` writes JSON; the `Publisher` protocol is
   the seam), a web review UI, and cost accounting beyond token counters on `BedrockChat`.
 
